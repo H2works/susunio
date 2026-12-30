@@ -1,0 +1,10 @@
+{
+  "kurocoApiUrl": "",
+  "kurocoApiId": 1,
+  "kurocoAiApiId": 2,
+  "contactInquiryId": 3,
+  "siteUrl": "",
+  "defaultLocale": "ja",
+  "locales": ["ja", "en"],
+  "fallbackTitle": "Help Center"
+}

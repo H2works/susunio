@@ -1,0 +1,29 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+[data-theme='dark'] .notice {
+  border-color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.16);
+  color: #dbeafe;
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+}
