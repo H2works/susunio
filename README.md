@@ -1,5 +1,7 @@
 # Susunio
 
+[English](./README.md) | [日本語](./README.ja.md)
+
 A Docusaurus `3.10.2` (SSG) template for enterprise FAQ, help center, and knowledge base sites powered by **Kuroco** as the headless CMS.
 
 - **Live Demo**: [https://susunio.pages.dev/en/](https://susunio.pages.dev/en/) (Japanese: [https://susunio.pages.dev/](https://susunio.pages.dev/))
