@@ -1,74 +1,76 @@
 # Susunio
 
-Kuroco をバックエンド CMS とした、Docusaurus `3.10.2`（SSG）ベースの FAQ・ヘルプセンター・ナレッジサイトテンプレートです。
+A Docusaurus `3.10.2` (SSG) template for enterprise FAQ, help center, and knowledge base sites powered by **Kuroco** as the headless CMS.
 
-- **デモサイト**: https://susunio.pages.dev/
-- **ライセンス**: [MIT License](./LICENSE)
-- **サポート方針**: 本リポジトリは **無償サポート対象外（現状渡し）** です。Kuroco の初期構築・記事投入・独自ドメイン接続・保守までまとめてお任せしたい企業様は、デモサイトより有償構築サービスをご確認ください。
+- **Live Demo**: [https://susunio.pages.dev/en/](https://susunio.pages.dev/en/) (Japanese: [https://susunio.pages.dev/](https://susunio.pages.dev/))
+- **License**: [MIT License](./LICENSE)
+- **Support**: This repository is provided **as-is with no free support**. If you would like managed initial setup, content import, custom domain configuration, and ongoing maintenance, please inquire via the demo site.
 
-## 主な特徴
+## Features
 
-- **管理画面だけで完結**: 記事（7 種ブロックエディタ）・カテゴリ・ロゴ・ブランドカラー・多言語・LP HTML・お問い合わせフォームを Kuroco から更新
-- **全文検索 + AI チャット（RAG）**: キーワード検索と、公開記事を根拠に回答する AI アシスタント（Markdown 描画対応）
-- **多言語対応**: 日本語・英語に加え、`supported_locales` への追記で 3 言語目以降（マレー語・簡体字中国語など）にも対応。未翻訳記事は自動で案内バナー・`noindex,follow`・`canonical` を付与
-- **下書きプレビュー**: `/preview/` で LP（iframe）と FAQ 記事（サイドバー・パンくず・目次付き）の下書きを `_lang` 連動で確認可能
-- **高速・低コスト配信**: 静的サイト生成（SSG）＋ Cloudflare Pages
+- **Manage everything from the CMS**: Articles (7-block editor), nested categories, logos, brand colors, languages, standalone LP/legal HTML pages, and dynamic contact forms are all managed in Kuroco.
+- **Full-text search + AI chat (RAG)**: Combines fast keyword search with a grounded AI assistant (including safe Markdown rendering for tables, code blocks, and nested lists).
+- **Multilingual ready**: Add extra languages (e.g., `en`, `ms`, `zh_CN`, `ko`) via `supported_locales` in Site Settings. Untranslated articles automatically display a fallback notice with `noindex,follow` and `canonical`.
+- **Draft previews**: Built-in `/preview/` page supports both standalone HTML pages (isolated `iframe` with `<base href>`) and FAQ articles (doc sidebar, breadcrumbs, and TOC) with `_lang`-aware locale switching.
+- **Fast & low-cost hosting**: Static Site Generation (SSG) designed for Cloudflare Pages.
 
-## ローカル開発
+## Local Development
 
 ```bash
 cp .env.sample .env
-# .env にご自身の Kuroco API URL と公開 URL を記入してください
+# Fill in KUROCO_API_URL and SITE_URL in .env
 
 npm install
 npm run start
 ```
 
-`prestart` / `prebuild` で `scripts/sync-kuroco.mjs` が自動実行され、Kuroco からカテゴリ・記事・サイト設定・静的ページを同期して `.kuroco/` / `docs/` / `i18n/` を生成します（いずれも `.gitignore` 対象）。
+`prestart` / `prebuild` automatically runs `scripts/sync-kuroco.mjs` to fetch categories, articles, site settings, and standalone pages from Kuroco into `.kuroco/`, `docs/`, and `i18n/` (all gitignored).
 
-## ビルド・型チェック
+## Build & Typecheck
 
 ```bash
 npm run typecheck
 npm run build
 ```
 
-`postbuild` で `scripts/copy-pages.mjs` が独立 HTML 静的ページ（LP・プライバシーポリシー等）、ルート配置ファイル（`root_files`）、`robots.txt` を `build/` 配下に出力します。
+`postbuild` runs `scripts/copy-pages.mjs` to copy standalone HTML pages (LP, Privacy Policy, Terms, etc.), optional root-level files (`root_files`), and a dynamic `robots.txt` into `build/`.
 
-## 環境変数
+## Environment Variables
 
-`KUROCO_API_URL` と `SITE_URL` は必須です（未設定の場合はエラーで停止します）。  
-本番環境（Cloudflare Pages）では **Project Settings → Variables and Secrets** に平文の環境変数として登録してください。ローカルでは `.env` を自動読み込みします。
+`KUROCO_API_URL` and `SITE_URL` are **required** (builds fail fast when unset).  
+In production on Cloudflare Pages, configure them under **Project Settings → Variables and Secrets** as plain-text environment variables. Locally, `.env` is loaded automatically via Node's `process.loadEnvFile` (shell/CI environment variables take precedence).
 
-| 変数名 | 用途 | 例 |
+| Variable | Description | Example |
 | --- | --- | --- |
-| `KUROCO_API_URL` | Kuroco API ベース URL（末尾 `/` なし） | `https://your-site.g.kuroco.app` |
-| `SITE_URL` | 公開 URL（`sitemap` / `canonical` / `robots.txt` / OGP 用） | `https://help.example.com` |
-| `KUROCO_API_ID` | 通常 API ID（記事・設定・フォーム・プレビュー） | `1`（既定値） |
-| `KUROCO_AI_API_ID` | AI チャット用 API ID | `2`（既定値） |
-| `KUROCO_CONTACT_INQUIRY_ID` | お問い合わせフォーム ID | `3`（既定値） |
+| `KUROCO_API_URL` | Kuroco API base URL (no trailing slash) | `https://your-site.g.kuroco.app` |
+| `SITE_URL` | Public site URL (`sitemap`, `canonical`, `robots.txt`, OGP fallback) | `https://help.example.com` |
+| `KUROCO_API_ID` | Main API ID (articles, settings, form, preview) | `1` (default) |
+| `KUROCO_AI_API_ID` | Dedicated AI chat API ID | `2` (default) |
+| `KUROCO_CONTACT_INQUIRY_ID` | Contact form ID | `3` (default) |
 
-## Cloudflare Pages デプロイ
+## Cloudflare Pages Deployment
 
 - **Build command**: `npm run build`
 - **Build output directory**: `build`
 - **Node.js**: `>=20.0`
-- **SWC 固定**: `package.json` の `overrides` で `@swc/core` / `@swc/html` を `1.15.47` に固定済み（Cloudflare ビルド環境での `ERR_SWC_NATIVE_CACHE` 回避）
+- **SWC version pin**: `@swc/core` and `@swc/html` are pinned to `1.15.47` via `overrides` in `package.json` to avoid `ERR_SWC_NATIVE_CACHE` on Cloudflare build containers.
 
-※ 作成画面が UI から見つからない場合は直接 `https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages` を開いてください。
+If the legacy Pages creation screen is hidden in the Cloudflare dashboard UI, open it directly at:  
+`https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages`
 
-## Kuroco 側の主な前提設定
+## Required Kuroco Backend Setup
 
-1. **API CORS**: 公開ドメイン（`*.pages.dev` / 独自ドメイン）を API 1・API 2 両方の `origins` に追加
-2. **`block_editor`（`ext_type: 38`）**: 内部スロットキー（`ext_3..ext_9`）で登録する
-3. **並び順**: `FAQ・ナレッジ` 定義で `no_use_ymd: 1` を有効化して `order_no` 降順を使用
-4. **権限グループ**: 運用用に `Administrator` / `Editor` などのグループ構成・`writer_groups`・フォーム設定の閲覧制限を整理
-5. **自動再ビルド（Deploy Hook）**:
-   - Kuroco のシークレットに `CF_DEPLOY_HOOK_URL` を登録
-   - カスタム処理でトリガー `github_deploy_request` を設定（`Content-Type: application/json` と空 JSON `{}` を `POST`、`cancel_github_deploy_request=true`）
-6. **下書きプレビュー**:
-   - API 1 に `GET /rcms-api/1/preview`（`Topics::preview`）を追加
-   - 各コンテンツ定義の `preview_page_url` に `https://<ドメイン>/preview/{if $smarty.request._doc_lang}?_lang={$smarty.request._doc_lang}{/if}` を設定
+1. **API CORS**: Add your public origin (`*.pages.dev` and custom domain) to the allowed `origins` on both API 1 and API 2.
+2. **`block_editor` (`ext_type: 38`)**: Use internal slot keys (`ext_3..ext_9`) when writing block-editor entries.
+3. **Article ordering**: Enable `no_use_ymd: 1` on the FAQ/knowledge content definition to sort articles by `order_no` descending.
+4. **Permission groups**: Configure dedicated roles (e.g., `Administrator` / `Editor`), `writer_groups`, and form-setting access restrictions.
+5. **Auto-rebuild (Deploy Hook)**:
+   - Store your Cloudflare Pages Deploy Hook URL in an encrypted Kuroco Site Secret named `CF_DEPLOY_HOOK_URL`.
+   - Create a custom function triggered on `github_deploy_request` that sends an HTTP `POST` with `Content-Type: application/json` and an empty JSON body `{}` (and sets `cancel_github_deploy_request=true`).
+6. **Draft previews**:
+   - Add `GET /rcms-api/1/preview` (`Topics::preview`) on API 1.
+   - Set each content definition's `preview_page_url` to:  
+     `https://<your-domain>/preview/{if $smarty.request._doc_lang}?_lang={$smarty.request._doc_lang}{/if}`
 
 ## License
 
