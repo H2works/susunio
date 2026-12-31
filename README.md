@@ -62,6 +62,10 @@ If the legacy Pages creation screen is hidden in the Cloudflare dashboard UI, op
 
 ## Required Kuroco Backend Setup
 
+Full field definitions, Smarty search/vector templates, API specs, permissions, Deploy Hook code, and a copy-paste **LLM / Kuroco Admin MCP setup prompt** are documented in **[KUROCO_SETUP.md](./KUROCO_SETUP.md)**.
+
+Quick checklist:
+
 1. **API CORS**: Add your public origin (`*.pages.dev` and custom domain) to the allowed `origins` on both API 1 and API 2.
 2. **`block_editor` (`ext_type: 38`)**: Use internal slot keys (`ext_3..ext_9`) when writing block-editor entries.
 3. **Article ordering**: Enable `no_use_ymd: 1` on the FAQ/knowledge content definition to sort articles by `order_no` descending.

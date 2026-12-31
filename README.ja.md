@@ -62,6 +62,10 @@ UI 変更で Pages 作成画面が見つからない場合は、以下から直�
 
 ## Kuroco 側の主な前提設定
 
+全コンテンツ定義（`ext_slug` / `ext_type`）、検索・ベクトル用 Smarty テンプレート、API 仕様、権限設計、Deploy Hook コード、および **LLM / Kuroco Admin MCP 向け構築プロンプト** は **[KUROCO_SETUP.md](./KUROCO_SETUP.md)** にまとめています。
+
+要点チェックリスト：
+
 1. **API CORS**: 公開オリジン（`*.pages.dev` および独自ドメイン）を API 1・API 2 両方の `origins` に追加
 2. **`block_editor`（`ext_type: 38`）**: ブロックエディタ書き込み時は内部スロットキー（`ext_3..ext_9`）を使用
 3. **記事の並び順**: `FAQ・ナレッジ` 定義で `no_use_ymd: 1` を有効化し、`order_no` 降順で制御
